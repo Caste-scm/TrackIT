@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>    <!--  css charset etc.  !-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">           
+    <title>DinoTrain</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo-square"><img src="/img/logo.png" class="zoomable" alt="Logo" onerror="this.style.display='none'"></div>      <!--  logo per DinoTrain  !-->
+            <h1>DinoTrain</h1>
+        </div>
+        
+        <div class="header-stats">
+            <div class="stat-badge" title="Treni in viaggio in Italia">🚆 Treni in circolo: <strong id="circulating-count">--</strong></div>    <!--  display dei treni in circolo   !-->
+        </div>
+
+        <div class="controls">        <!--  div per le impostazioni di soglia di delay e bottone per modalità notte  !-->
+            <div class="config-group">
+                <label for="delay-threshold">Soglia Ritardo (min):</label>
+                <input type="number" id="delay-threshold" value="15" min="1" max="120">
+            </div>
+            <button id="theme-toggle" class="btn-icon">🌓</button>
+        </div>
+    </header>
+
+    <div class="news-banner">
+        <div class="ticker" id="news-ticker">Aggiornamento rete in corso...</div>       <!--  banner delle notizie   !-->
+    </div>
+
+    <main class="dashboard-grid">
+        <section class="panel search-panel">
+            <h2>📍 Cerca Stazione</h2>
+            <div class="search-box">
+                <select id="board-type">        <!--  selezione   !-->
+                    <option value="partenze">Partenze</option>
+                    <option value="arrivi">Arrivi</option>
+                </select>
+                <div class="input-wrapper">      <!--  barra di ricerca con autoomplete (implementare in js)  !-->
+                    <input type="text" id="staz-input" placeholder="Es. Milano Centrale..." autocomplete="off">
+                    <div id="autocomplete-results" class="autocomplete"></div>    
+                </div>
+            </div>
+            <div id="recent-stations" class="chip-container"></div>
+            
+            <hr class="divider">
+
+            <h2>🚆 Cerca Treno</h2>
+            <div class="search-box flex">      <!--  barra di ricerca per i treni  !-->
+                <input type="number" id="treno-input" placeholder="Numero treno (es. 9610)">
+                <button id="btn-cerca-treno" class="btn-primary">Cerca</button>
+            </div>
+        </section>
+
+        <section id="results-panel" class="panel results-panel hidden">      <!--  pannello su cui andranno i risultati delle ricerche  !-->
+            <div class="results-header">
+                <h2 id="results-title">Risultati</h2>
+                <button id="close-results" class="btn-close">×</button>         <!--   X per chiudere i risultati !-->
+            </div>
+            
+            <div id="weather-box" class="weather-widget hidden"></div>
+            
+            <div id="results-content"></div>
+        </section>
+    </main>
+    <div id="fullscreen">
+        <img id="fullscreen-img">
+    </div>
+
+    <script src="/js/script.js"></script>          <!--   file per il js !-->
+
+</body>
+</html>
